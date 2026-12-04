@@ -9,9 +9,17 @@ changes, never because wol-manager was bumped.
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-04
+
+First release. The package needs `wol-manager` and OpenWrt 25.12 or later
+(apk). It was tested with `wol-manager` 1.0.0.
+
 ### Added
 
 - Page `Services > WoL Manager`: settings, hosts, host lists, users and the lists each user can wake.
 - `Generate` button: creates a token through the `wol-manager` rpcd plugin and shows it once.
 - ACL `luci-app-wol-manager`, limited to the `wol_manager` configuration, host hints and `token_new`.
 - French translation.
+
+[Unreleased]: https://github.com/raspbeguy/luci-app-wol-manager/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/raspbeguy/luci-app-wol-manager/releases/tag/v1.0.0
