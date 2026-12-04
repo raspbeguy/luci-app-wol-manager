@@ -9,6 +9,10 @@ changes, never because wol-manager was bumped.
 
 ## [Unreleased]
 
+### Changed
+
+- In Hosts, Host lists and Users, the `Add` button is alone below the table, and it opens the full form. The identifier is the first field of this form, with its rules. The text field without a label next to the button is removed.
+
 ## [1.0.0] - 2026-12-04
 
 First release. The package needs `wol-manager` and OpenWrt 25.12 or later

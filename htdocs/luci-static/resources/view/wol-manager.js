@@ -33,6 +33,64 @@ function sectionChoices(option, type) {
 	};
 }
 
+// The API, the CLI and the system log name hosts, lists and users by their
+// section name, so a new section must get a name, not an anonymous ID. LuCI
+// asks for this name in a text field without a label, next to the Add button.
+// Here the Add button is alone, and the name is the first field of the form
+// that the button opens.
+function namedSection(m, s, newTitle) {
+	const isNew = (section_id) => m.addedSection === section_id;
+	const sectionTitle = s.title;
+
+	// An anonymous GridSection shows only the Add button. The section that
+	// this button adds gets its name when the user saves the form.
+	s.anonymous = true;
+	s.addremove = true;
+	s.nodescriptions = true;
+	s.modaltitle = (section_id) => isNew(section_id) ? newTitle : '%s - %s'.format(sectionTitle, section_id);
+
+	const o = s.option(form.Value, '_name', _('Identifier'),
+		_('Letters, digits and _ only. The API, the CLI and the system log use this identifier. You cannot change it later.'));
+	o.datatype = 'uciname';
+	o.rmempty = false;
+	o.cfgvalue = (section_id) => isNew(section_id) ? null : section_id;
+	o.validate = (section_id, value) => {
+		if (isNew(section_id) && value && uci.get('wol_manager', value))
+			return _('This identifier is already used.');
+
+		return true;
+	};
+	o.write = o.remove = () => {};
+
+	s.addModalOptions = (modal, section_id) => {
+		const name = modal.children.find((c) => c.option == '_name');
+
+		if (!isNew(section_id)) {
+			name.readonly = true;
+			return;
+		}
+
+		// The options of the form write to the section that the Add button
+		// added. Before the save, this section moves to the name of the form.
+		const save = modal.map.save;
+
+		modal.map.save = function(cb, silent) {
+			return save.call(this, () => {
+				const id = name.formvalue(section_id);
+				const values = uci.get('wol_manager', section_id);
+
+				uci.add('wol_manager', s.sectiontype, id);
+				for (const k in values)
+					if (k.charAt(0) != '.')
+						uci.set('wol_manager', id, k, values[k]);
+				uci.remove('wol_manager', section_id);
+
+				return cb?.();
+			}, silent);
+		};
+	};
+}
+
 function showToken(user, token) {
 	ui.showModal(_('New token for %s').format(user), [
 		E('p', _('Copy this token now. It is not shown again. The previous token of this user is no longer valid.')),
@@ -69,9 +127,7 @@ return view.extend({
 		o.rmempty = false;
 
 		s = m.section(form.GridSection, 'host', _('Hosts'));
-		s.addremove = true;
-		s.anonymous = false;
-		s.nodescriptions = true;
+		namedSection(m, s, _('New host'));
 
 		o = s.option(form.Value, 'name', _('Description'));
 
@@ -88,9 +144,7 @@ return view.extend({
 		o.optional = true;
 
 		s = m.section(form.GridSection, 'hostlist', _('Host lists'));
-		s.addremove = true;
-		s.anonymous = false;
-		s.nodescriptions = true;
+		namedSection(m, s, _('New host list'));
 
 		o = s.option(form.Value, 'name', _('Description'));
 
@@ -98,9 +152,7 @@ return view.extend({
 		sectionChoices(o, 'host');
 
 		s = m.section(form.GridSection, 'user', _('Users'));
-		s.addremove = true;
-		s.anonymous = false;
-		s.nodescriptions = true;
+		namedSection(m, s, _('New user'));
 
 		o = s.option(form.Flag, 'enabled', _('Enabled'));
 		o.default = o.enabled;

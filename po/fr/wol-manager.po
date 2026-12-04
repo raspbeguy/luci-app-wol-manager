@@ -45,8 +45,14 @@ msgstr "Listes d'hôtes"
 msgid "Hosts"
 msgstr "Hôtes"
 
+msgid "Identifier"
+msgstr "Identifiant"
+
 msgid "Interface"
 msgstr "Interface"
+
+msgid "Letters, digits and _ only. The API, the CLI and the system log use this identifier. You cannot change it later."
+msgstr "Lettres, chiffres et _ uniquement. L'API, la CLI et le journal système utilisent cet identifiant. Vous ne pourrez pas le modifier ensuite."
 
 msgid "MAC address"
 msgstr "Adresse MAC"
@@ -54,14 +60,26 @@ msgstr "Adresse MAC"
 msgid "Network interface for the magic packets, if the host has no interface."
 msgstr "Interface réseau pour les paquets magiques, si l'hôte n'a pas d'interface."
 
+msgid "New host"
+msgstr "Nouvel hôte"
+
+msgid "New host list"
+msgstr "Nouvelle liste d'hôtes"
+
 msgid "New token"
 msgstr "Nouveau jeton"
 
 msgid "New token for %s"
 msgstr "Nouveau jeton pour %s"
 
+msgid "New user"
+msgstr "Nouvel utilisateur"
+
 msgid "Settings"
 msgstr "Paramètres"
+
+msgid "This identifier is already used."
+msgstr "Cet identifiant est déjà utilisé."
 
 msgid "Token"
 msgstr "Jeton"

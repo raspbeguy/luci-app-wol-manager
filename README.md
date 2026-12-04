@@ -5,9 +5,11 @@ LuCI page for [wol-manager](https://github.com/raspbeguy/wol-manager), the Wake-
 The page is at `Services > WoL Manager`. It has four sections:
 
 - **Settings**: turn the API on or off, and choose the default interface for the magic packets.
-- **Hosts**: name, MAC address (with suggestions from the DHCP leases), and interface.
+- **Hosts**: description, MAC address (with suggestions from the DHCP leases), and interface.
 - **Host lists**: the hosts of each list.
 - **Users**: enabled or not, the lists the user can wake, and the token status. The `Generate` button creates a new token and shows it once.
+
+In Hosts, Host lists and Users, the `Add` button opens the form of a new entry. The first field of this form is the identifier. The API, the CLI of wol-manager and the system log use this identifier, so you cannot change it later.
 
 A French translation ships in the `luci-i18n-wol-manager-fr` package.
 

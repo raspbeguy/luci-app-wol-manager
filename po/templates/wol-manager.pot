@@ -40,7 +40,13 @@ msgstr ""
 msgid "Hosts"
 msgstr ""
 
+msgid "Identifier"
+msgstr ""
+
 msgid "Interface"
+msgstr ""
+
+msgid "Letters, digits and _ only. The API, the CLI and the system log use this identifier. You cannot change it later."
 msgstr ""
 
 msgid "MAC address"
@@ -49,13 +55,25 @@ msgstr ""
 msgid "Network interface for the magic packets, if the host has no interface."
 msgstr ""
 
+msgid "New host"
+msgstr ""
+
+msgid "New host list"
+msgstr ""
+
 msgid "New token"
 msgstr ""
 
 msgid "New token for %s"
 msgstr ""
 
+msgid "New user"
+msgstr ""
+
 msgid "Settings"
+msgstr ""
+
+msgid "This identifier is already used."
 msgstr ""
 
 msgid "Token"
