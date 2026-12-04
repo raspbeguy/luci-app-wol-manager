@@ -9,6 +9,11 @@ changes, never because wol-manager was bumped.
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-04
+
+The `Add` button of Hosts, Host lists and Users opens the full form. Before,
+it came with a text field without a label, for the identifier.
+
 ### Changed
 
 - In Hosts, Host lists and Users, the `Add` button is alone below the table, and it opens the full form. The identifier is the first field of this form, with its rules. The text field without a label next to the button is removed.
@@ -25,5 +30,6 @@ First release. The package needs `wol-manager` and OpenWrt 25.12 or later
 - ACL `luci-app-wol-manager`, limited to the `wol_manager` configuration, host hints and `token_new`.
 - French translation.
 
-[Unreleased]: https://github.com/raspbeguy/luci-app-wol-manager/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/raspbeguy/luci-app-wol-manager/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/raspbeguy/luci-app-wol-manager/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/raspbeguy/luci-app-wol-manager/releases/tag/v1.0.0
